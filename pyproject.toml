@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "raw-film-cli"
+version = "0.1.0"
+description = "Experimental command-line film simulation for camera RAW files."
+readme = "README.md"
+requires-python = "~=3.13"
+license = "GPL-3.0-only"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "numpy",
+    "Pillow",
+    "spektrafilm @ git+https://github.com/andreavolpato/spektrafilm.git@500bc429b7e93450ef228305c319dc03d8e185d1",
+]
+
+[project.scripts]
+film = "raw_film_cli.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
